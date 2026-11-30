@@ -69,8 +69,7 @@ class APIOpenStreetMap(DefaultAPIAdapter):
                     geo_coordinates = data[0]["boundingbox"]
                     return geo_coordinates
                 return []
-            else:
-                return []
+            return []
 
 
 class APIJetLocator(DefaultAPIAdapter):
