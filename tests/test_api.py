@@ -27,6 +27,7 @@ def test_get_response(test_data_openstreetmap):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
 
 
@@ -43,6 +44,7 @@ def test_get_response_empty(wrong_test_data_openstreetmap):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
 
 
@@ -63,6 +65,7 @@ def test_http_errors1(capsys):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
     captured = capsys.readouterr()
     assert captured.out == "Слишком много перенаправлений: Too many redirects\n"
@@ -85,6 +88,7 @@ def test_http_errors2(capsys):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
     captured = capsys.readouterr()
     assert captured.out == "Превышено время ожидания: Request is timed out\n"
@@ -107,6 +111,7 @@ def test_http_errors3(capsys):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
     captured = capsys.readouterr()
     assert captured.out == "HTTP ошибка: Request error\n"
@@ -129,6 +134,7 @@ def test_http_errors4(capsys):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
     captured = capsys.readouterr()
     assert captured.out == "Ошибка соединения: Connection failed\n"
@@ -151,6 +157,7 @@ def test_http_errors5(capsys):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
     captured = capsys.readouterr()
     assert "Не удалось преобразовать ответ сервера в json:" in captured.out
@@ -173,6 +180,7 @@ def test_http_errors6(capsys):
         url="https://nominatim.openstreetmap.org/search",
         params={"country": "test", "format": "json", "limit": 1},
         headers={"User-Agent": "test-app/1.0"},
+        timeout=3,
     )
     captured = capsys.readouterr()
     assert captured.out == "Непредвиденная ошибка запроса: Unidentified problem occurred\n"
@@ -195,7 +203,9 @@ def test_get_response_jet_locator(test_data_opensky):
 
     assert api.aeroplanes == test_data_opensky
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
 
@@ -209,7 +219,9 @@ def test_get_response_jet_locator_empty():
 
     assert api.aeroplanes == {}
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
 
@@ -227,7 +239,9 @@ def test_locator_http_errors_1(capsys):
 
     assert api.aeroplanes == {}
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
     captured = capsys.readouterr()
@@ -248,7 +262,9 @@ def test_locator_http_errors2(capsys):
 
     assert api.aeroplanes == {}
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
     captured = capsys.readouterr()
@@ -269,7 +285,9 @@ def test_locator_http_errors3(capsys):
 
     assert api.aeroplanes == {}
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
     captured = capsys.readouterr()
@@ -290,7 +308,9 @@ def test_locator_http_errors4(capsys):
 
     assert api.aeroplanes == {}
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
     captured = capsys.readouterr()
@@ -311,7 +331,9 @@ def test_locator_http_errors5(capsys):
 
     assert api.aeroplanes == {}
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
     captured = capsys.readouterr()
@@ -332,7 +354,9 @@ def test_locator_http_errors6(capsys):
 
     assert api.aeroplanes == {}
     mock_get.assert_called_once_with(
-        url="https://opensky-network.org/api/states/all?", params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0}
+        url="https://opensky-network.org/api/states/all?",
+        params={"lamin": 0, "lamax": 0, "lomin": 0, "lomax": 0},
+        timeout=3,
     )
 
     captured = capsys.readouterr()

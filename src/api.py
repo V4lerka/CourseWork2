@@ -42,7 +42,7 @@ class APIOpenStreetMap(DefaultAPIAdapter):
             "limit": self.limit,
         }
         try:
-            response = get(url=self.url, params=params_nominatim, headers=self.headers)
+            response = get(url=self.url, params=params_nominatim, headers=self.headers, timeout=3)
             response.raise_for_status()
             data = response.json()
         except TooManyRedirects as e:
@@ -64,9 +64,11 @@ class APIOpenStreetMap(DefaultAPIAdapter):
             print(f"Непредвиденная ошибка запроса: {e}")
             return []
         else:
-            if data[0].get("boundingbox"):
-                geo_coordinates = data[0]["boundingbox"]
-                return geo_coordinates
+            if data:
+                if data[0].get("boundingbox"):
+                    geo_coordinates = data[0]["boundingbox"]
+                    return geo_coordinates
+                return []
             else:
                 return []
 
@@ -84,15 +86,17 @@ class APIJetLocator(DefaultAPIAdapter):
 
     def get_response(self, geo_coordinates: list) -> dict[str, Any]:
         """Метод для получения информации по самолетам по их географическим координатам"""
-
-        params = {
-            "lamin": geo_coordinates[0],
-            "lamax": geo_coordinates[1],
-            "lomin": geo_coordinates[2],
-            "lomax": geo_coordinates[3],
-        }
+        if geo_coordinates and len(geo_coordinates) == 4:
+            params = {
+                "lamin": geo_coordinates[0],
+                "lamax": geo_coordinates[1],
+                "lomin": geo_coordinates[2],
+                "lomax": geo_coordinates[3],
+            }
+        else:
+            params = {}
         try:
-            response = get(url=self.url, params=params)
+            response = get(url=self.url, params=params, timeout=3)
             response.raise_for_status()
             self.aeroplanes = response.json()
         except TooManyRedirects as e:

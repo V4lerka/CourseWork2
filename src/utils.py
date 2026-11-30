@@ -52,10 +52,12 @@ class JSONSaver(FileProcessor):
         except FileNotFoundError as e:
             print(f"Ошибка: {e}")
             data = []
-        callsigns = [jet.get("callsign") for jet in data]
+        callsigns = {jet.get("callsign") for jet in data if jet.get("callsign")}
         for aeroplane in my_aeroplanes:
-            if aeroplane.get("callsign") not in callsigns:
+            callsign = aeroplane.get("callsign")
+            if callsign and callsign not in callsigns:
                 data.append(aeroplane)
+                callsigns.add(callsign)
         try:
             with open(full_path, "w", encoding="utf-8") as file:
                 json.dump(data, file, indent=4)
@@ -124,10 +126,19 @@ class JSONSaver(FileProcessor):
                 ]
                 jets = []
                 for item in data["states"]:
-                    item[3] = datetime.datetime.fromtimestamp(int(item[3])).strftime("%Y-%m-%d %H:%M:%S")
-                    item[4] = datetime.datetime.fromtimestamp(int(item[4])).strftime("%Y-%m-%d %H:%M:%S")
-                    jet = dict(zip(keys, item))
-                    jets.append(jet)
+                    if item:
+                        if item[3]:
+                            item[3] = datetime.datetime.fromtimestamp(int(item[3])).strftime("%Y-%m-%d %H:%M:%S")
+                        else:
+                            item[3] = None
+                        if item[4]:
+                            item[4] = datetime.datetime.fromtimestamp(int(item[4])).strftime("%Y-%m-%d %H:%M:%S")
+                        else:
+                            item[4] = None
+                        jet = dict(zip(keys, item))
+                        jets.append(jet)
+                    else:
+                        continue
                 try:
                     full_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data", f"{filename}"))
                     with open(full_path, "w", encoding="utf-8") as file:
